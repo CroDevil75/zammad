@@ -6160,6 +6160,20 @@ Setting.create_if_not_exists(
 )
 
 Setting.create_if_not_exists(
+  title:       __('Article Translation'),
+  name:        'ai_assistance_article_translation',
+  area:        'AI::Assistance',
+  description: __('Enable or disable the inline translation of ticket articles.'),
+  options:     {},
+  state:       false,
+  preferences: {
+    authentication: true,
+    permission:     ['admin.ai_assistance_article_translation'],
+  },
+  frontend:    true,
+)
+
+Setting.create_if_not_exists(
   title:       __('Writing Assistant Fixed Instructions'),
   name:        'ai_assistance_text_tools_fixed_instructions',
   area:        'AI::Assistance',

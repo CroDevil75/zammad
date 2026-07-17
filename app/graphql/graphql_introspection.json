@@ -11119,6 +11119,33 @@
               "deprecationReason": null
             },
             {
+              "name": "ticketAIAssistanceTranslateArticle",
+              "description": "Return the stored article translation or trigger its generation in the background",
+              "args": [
+                {
+                  "name": "articleId",
+                  "description": "The article to translate",
+                  "type": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "SCALAR",
+                      "name": "ID",
+                      "ofType": null
+                    }
+                  },
+                  "defaultValue": null
+                }
+              ],
+              "type": {
+                "kind": "OBJECT",
+                "name": "TicketAIAssistanceTranslateArticlePayload",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
               "name": "ticketArticleChangeVisibility",
               "description": "Change ticket article visibility from public to internal or vice versa",
               "args": [
@@ -20080,6 +20107,51 @@
               "deprecationReason": null
             },
             {
+              "name": "ticketAIAssistanceArticleTranslationUpdates",
+              "description": "Updates to a triggered AI assistance article translation",
+              "args": [
+                {
+                  "name": "articleId",
+                  "description": "Article identifier",
+                  "type": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "SCALAR",
+                      "name": "ID",
+                      "ofType": null
+                    }
+                  },
+                  "defaultValue": null
+                },
+                {
+                  "name": "locale",
+                  "description": "The locale to translate into, e.g. \"de-de\".",
+                  "type": {
+                    "kind": "NON_NULL",
+                    "name": null,
+                    "ofType": {
+                      "kind": "SCALAR",
+                      "name": "String",
+                      "ofType": null
+                    }
+                  },
+                  "defaultValue": null
+                }
+              ],
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "OBJECT",
+                  "name": "TicketAIAssistanceArticleTranslationUpdatesPayload",
+                  "ofType": null
+                }
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
               "name": "ticketAIAssistanceSummaryUpdates",
               "description": "Updates to triggered AI assistance summary",
               "args": [
@@ -22507,6 +22579,112 @@
         },
         {
           "kind": "OBJECT",
+          "name": "TicketAIAssistanceArticleTranslation",
+          "description": "The translation of a single ticket article",
+          "fields": [
+            {
+              "name": "content",
+              "description": "The sanitized translated content",
+              "args": [],
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "contentType",
+              "description": "Content type of the translated content, e.g. \"text/html\"",
+              "args": [],
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "sourceLanguage",
+              "description": "ISO 639-1 code of the detected source language",
+              "args": [],
+              "type": {
+                "kind": "SCALAR",
+                "name": "String",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "targetLocale",
+              "description": "The locale the content was translated into, e.g. \"de-de\"",
+              "args": [],
+              "type": {
+                "kind": "NON_NULL",
+                "name": null,
+                "ofType": {
+                  "kind": "SCALAR",
+                  "name": "String",
+                  "ofType": null
+                }
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "enumValues": null,
+          "possibleTypes": null
+        },
+        {
+          "kind": "OBJECT",
+          "name": "TicketAIAssistanceArticleTranslationUpdatesPayload",
+          "description": "Autogenerated return type of TicketAIAssistanceArticleTranslationUpdates.",
+          "fields": [
+            {
+              "name": "error",
+              "description": "Error that occurred during the execution of the async job",
+              "args": [],
+              "type": {
+                "kind": "OBJECT",
+                "name": "AsyncExecutionError",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "translation",
+              "description": "The translated article",
+              "args": [],
+              "type": {
+                "kind": "OBJECT",
+                "name": "TicketAIAssistanceArticleTranslation",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "enumValues": null,
+          "possibleTypes": null
+        },
+        {
+          "kind": "OBJECT",
           "name": "TicketAIAssistanceEnqueueKnowledgeBaseAnswerPayload",
           "description": "Autogenerated return type of TicketAIAssistanceEnqueueKnowledgeBaseAnswer.",
           "fields": [
@@ -22746,6 +22924,49 @@
               "type": {
                 "kind": "OBJECT",
                 "name": "TicketAIAssistanceSummary",
+                "ofType": null
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            }
+          ],
+          "inputFields": null,
+          "interfaces": [],
+          "enumValues": null,
+          "possibleTypes": null
+        },
+        {
+          "kind": "OBJECT",
+          "name": "TicketAIAssistanceTranslateArticlePayload",
+          "description": "Autogenerated return type of TicketAIAssistanceTranslateArticle.",
+          "fields": [
+            {
+              "name": "errors",
+              "description": "Errors encountered during execution of the mutation.",
+              "args": [],
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "NON_NULL",
+                  "name": null,
+                  "ofType": {
+                    "kind": "OBJECT",
+                    "name": "UserError",
+                    "ofType": null
+                  }
+                }
+              },
+              "isDeprecated": false,
+              "deprecationReason": null
+            },
+            {
+              "name": "translation",
+              "description": "The translated article, if it is already available",
+              "args": [],
+              "type": {
+                "kind": "OBJECT",
+                "name": "TicketAIAssistanceArticleTranslation",
                 "ofType": null
               },
               "isDeprecated": false,

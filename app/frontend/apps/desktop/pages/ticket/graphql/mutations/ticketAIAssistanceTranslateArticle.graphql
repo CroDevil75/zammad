@@ -1,0 +1,10 @@
+mutation ticketAIAssistanceTranslateArticle($articleId: ID!) {
+  ticketAIAssistanceTranslateArticle(articleId: $articleId) {
+    translation {
+      content
+      contentType
+      sourceLanguage
+      targetLocale
+    }
+  }
+}

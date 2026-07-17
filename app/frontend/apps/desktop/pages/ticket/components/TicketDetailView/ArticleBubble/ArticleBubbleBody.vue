@@ -16,6 +16,7 @@ import { useAnnouncer } from '#desktop/composables/accessibility/useAnnouncer.ts
 import { useArticleHighlights } from './useArticleHighlights/useArticleHighlights.ts'
 import { useArticleHighlightsA11y } from './useArticleHighlights/useArticleHighlightsA11y.ts'
 import { useArticleHighlightsSelection } from './useArticleHighlights/useArticleHighlightsSelection.ts'
+import { useArticleTranslation } from './useArticleTranslation/useArticleTranslation.ts'
 
 interface Props {
   article: TicketArticle
@@ -84,6 +85,38 @@ useArticleHighlightsSelection(
 const toggleShowMoreAndEmit = () => {
   toggleShowMore()
 }
+
+const {
+  state: translationState,
+  canTranslate,
+  isTranslationShown,
+  translatedContent,
+  translatedContentType,
+  toggleTranslation,
+  retryTranslation,
+} = useArticleTranslation(toRef(props, 'article'))
+
+const translationRegionId = computed(() => `article-translation-${props.article.internalId}`)
+
+// The translated content is sanitized on the server, provider markup is never trusted.
+const translatedBody = computed(() => {
+  if (!translatedContent.value) return ''
+
+  if (translatedContentType.value !== 'text/html') return textToHtml(translatedContent.value)
+
+  return ensureImagesKeepAspectRatio(translatedContent.value)
+})
+
+const translationLabel = computed(() => {
+  if (translationState.value === 'loading') return i18n.t('Translating…')
+
+  return isTranslationShown.value ? i18n.t('See original') : i18n.t('See translation')
+})
+
+watch(translationState, (newState) => {
+  if (newState === 'translated') announce(i18n.t('Translation shown.'))
+  else if (newState === 'error') announce(i18n.t('Translation failed.'))
+})
 
 watch(
   () => body,
@@ -165,6 +198,60 @@ onMounted(() => {
     >
       {{ shownMore ? $t('See less') : $t('See more') }}
     </CommonLink>
+
+    <!--
+      Inline translation. The original body above is never modified, the
+      translation is rendered as an additional sibling below it.
+    -->
+    <div v-if="canTranslate" class="flex flex-col items-start">
+      <!--    eslint-disable vue/no-v-html-->
+      <section
+        v-show="isTranslationShown"
+        :id="translationRegionId"
+        class="inner-article-body mt-2 w-full border-t border-neutral-100 pt-2 text-sm dark:border-gray-900"
+        data-test-id="article-translation"
+        v-html="translatedBody"
+      />
+
+      <div
+        v-if="translationState === 'error'"
+        class="mt-1 flex items-center gap-2"
+        data-test-id="article-translation-error"
+      >
+        <CommonLabel size="small" variant="danger">
+          {{ $t('The translation could not be generated.') }}
+        </CommonLabel>
+
+        <CommonLink
+          class="inline-block! outline-transparent! hover:underline! focus-visible:outline-blue-800!"
+          role="button"
+          link="#"
+          size="small"
+          data-test-id="article-translation-retry"
+          @click.stop.prevent="retryTranslation"
+          @keydown.enter.stop.prevent="retryTranslation"
+          @keydown.space.stop.prevent="retryTranslation"
+        >
+          {{ $t('Retry') }}
+        </CommonLink>
+      </div>
+
+      <CommonLink
+        class="mb-1 inline-block! outline-transparent! hover:underline! focus-visible:outline-blue-800!"
+        role="button"
+        link="#"
+        size="medium"
+        :aria-expanded="isTranslationShown"
+        :aria-controls="translationRegionId"
+        :aria-busy="translationState === 'loading'"
+        data-test-id="article-translation-toggle"
+        @click.stop.prevent="toggleTranslation"
+        @keydown.enter.stop.prevent="toggleTranslation"
+        @keydown.space.stop.prevent="toggleTranslation"
+      >
+        {{ translationLabel }}
+      </CommonLink>
+    </div>
   </article>
 </template>
 

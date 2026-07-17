@@ -262,6 +262,12 @@ Permission.create_if_not_exists(
   active:      false,
 )
 Permission.create_if_not_exists(
+  name:        'admin.ai_assistance_article_translation',
+  label:       __('Article Translation'),
+  description: __('Manage inline translation of ticket articles of your system.'),
+  preferences: { prio: 1338 }
+)
+Permission.create_if_not_exists(
   name:        'admin.integration',
   label:       __('Integrations'),
   description: __('Manage integrations of your system.'),

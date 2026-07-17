@@ -770,6 +770,13 @@ export type TicketAiAssistanceSummarizeMutationVariables = Exact<{
 
 export type TicketAiAssistanceSummarizeMutation = { ticketAIAssistanceSummarize: { __typename: 'TicketAIAssistanceSummarizePayload', summary: { __typename: 'TicketAIAssistanceSummary', customerRequest: string | null | undefined, conversationSummary: Array<string> | null | undefined, openQuestions: Array<string> | null | undefined, upcomingEvents: Array<string> | null | undefined, customerMood: string | null | undefined, customerEmotion: string | null | undefined } | null | undefined, analytics: { __typename: 'AIAnalyticsMetadata', isUnread: boolean | null | undefined, run: { __typename: 'AIAnalyticsRun', id: string } | null | undefined, usage: { __typename: 'AIAnalyticsUsage', userHasProvidedFeedback: boolean | null | undefined } | null | undefined } | null | undefined } | null | undefined };
 
+export type TicketAiAssistanceTranslateArticleMutationVariables = Exact<{
+  articleId: string | number;
+}>;
+
+
+export type TicketAiAssistanceTranslateArticleMutation = { ticketAIAssistanceTranslateArticle: { __typename: 'TicketAIAssistanceTranslateArticlePayload', translation: { __typename: 'TicketAIAssistanceArticleTranslation', content: string, contentType: string, sourceLanguage: string | null | undefined, targetLocale: string } | null | undefined } | null | undefined };
+
 export type TicketChecklistAddMutationVariables = Exact<{
   ticketId: string | number;
   templateId?: string | number | null | undefined;
@@ -999,6 +1006,14 @@ export type TemplateUpdatesSubscriptionVariables = Exact<{
 
 
 export type TemplateUpdatesSubscription = { templateUpdates: { __typename: 'TemplateUpdatesPayload', templates: Array<{ __typename: 'Template', id: string, name: string }> | null | undefined } };
+
+export type TicketAiAssistanceArticleTranslationUpdatesSubscriptionVariables = Exact<{
+  articleId: string | number;
+  locale: string;
+}>;
+
+
+export type TicketAiAssistanceArticleTranslationUpdatesSubscription = { ticketAIAssistanceArticleTranslationUpdates: { __typename: 'TicketAIAssistanceArticleTranslationUpdatesPayload', translation: { __typename: 'TicketAIAssistanceArticleTranslation', content: string, contentType: string, sourceLanguage: string | null | undefined, targetLocale: string } | null | undefined, error: { __typename: 'AsyncExecutionError', message: string, exception: string } | null | undefined } };
 
 export type TicketAiAssistanceSummaryUpdatesSubscriptionVariables = Exact<{
   ticketId: string | number;

@@ -1,0 +1,14 @@
+subscription ticketAIAssistanceArticleTranslationUpdates($articleId: ID!, $locale: String!) {
+  ticketAIAssistanceArticleTranslationUpdates(articleId: $articleId, locale: $locale) {
+    translation {
+      content
+      contentType
+      sourceLanguage
+      targetLocale
+    }
+    error {
+      message
+      exception
+    }
+  }
+}
